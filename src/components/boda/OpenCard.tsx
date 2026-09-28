@@ -5,9 +5,10 @@ import Seal from "./Seal";
 interface Props {
   nombre?: string;
   pases?: number;
+  mesa?: number;
 }
 
-export default function OpenCard({ nombre, pases }: Props) {
+export default function OpenCard({ nombre, pases, mesa }: Props) {
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => {
@@ -27,7 +28,7 @@ export default function OpenCard({ nombre, pases }: Props) {
 
   return !open ? (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-ivory-50">
-      <Seal nombre={nombre} pases={pases} onOpen={handleOpen} />
+      <Seal nombre={nombre} pases={pases} mesa={mesa} onOpen={handleOpen} />
     </div>
   ) : (
     <motion.div

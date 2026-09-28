@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 interface props {
   nombre?: string;
   pases?: number;
+  mesa?: number;
   onOpen: () => void;
 }
 
-export default function Seal({ nombre = 'Fam. Rivera Lopez', pases = 3, onOpen }: props) {
+export default function Seal({ nombre = 'Fam. Rivera Lopez', pases = 3, mesa= 1, onOpen }: props) {
   return (
     <motion.div
       initial={{ scale: 1 }}
@@ -29,18 +30,15 @@ export default function Seal({ nombre = 'Fam. Rivera Lopez', pases = 3, onOpen }
         </div>
 
       </div>
-      <p className="uppercase subtitulo w-50 text-center text-navy-700 text-sm md:text-lg tracking-[0.1em] mb-6">
+      <p className="uppercase subtitulo w-85 text-center text-navy-700 text-sm md:text-lg tracking-[0.1em] mb-8">
         Clic para abrir la invitación
       </p>
-      <p className="subtitulo font-bold text-navy-blue mb-1 text-md uppercase">
-        Hemos reservado 
+      <p className="subtitulo font-bold text-navy-blue mb-2 text-lg uppercase">
+        Numero de mesa asignado es:
       </p>
-      <div className="font-bold border-2 border-gold-600 px-2 py-1 mb-1 text-4xl text-gold-600 rounded-lg uppercase">
-        {pases} 
+      <div className="font-bold border-2 border-gold-600 px-2 py-1 mb-1 text-5xl text-gold-600 rounded-lg uppercase">
+        {mesa} 
       </div>
-      <p className="subtitulo font-bold text-navy-blue mb-1 text-md uppercase">        
-        lugares en su honor.
-      </p>
     </motion.div>
   );
 }
