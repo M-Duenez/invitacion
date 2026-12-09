@@ -1,146 +1,91 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import invitados from "../data/invitados.json";
 import OpenCard from "../components/boda/OpenCard";
+import CoverImage from "../components/boda/CoverImage";
 import CountDownDate from "../components/boda/CountDownDate";
+import DressCode from "../components/boda/DressCode";
 import FadeInOnScroll from "../components/boda/FadeInOnScroll";
 import WeddingMonthCalendar from "../components/boda/WeddingMonthCalendar";
-import DressCode from "../components/boda/DressCode";
-import CoverImage from "../components/boda/CoverImage";
+import AnimatedText from "../components/boda/AnimateText";
+import GiftTable from "../components/boda/GiftTable";
+import Gallery from "../components/boda/galeria/Gallery";
+import ReporductorMusica from "../components/boda/ComponenteMusica"
+import ImageCarousel from "../components/boda/ImageCarousel";
 
-const fechaBoda = "2026-10-02T21:00:00-06:00";
+
+// 🔥 IMPORTANTE
+export function getStaticPaths() {
+  return invitados.map((inv) => ({
+    params: { slug: inv.slug },
+    props: { invitado: inv },
+  }));
+}
+interface Props {
+  title?: string;
+  message?: string;
+}
+
+const fechaBoda = "2027-02-12T19:00:00-06:00";
+
+
+const inicio = [
+  "/boda/23.webp",
+  "/boda/37.webp",
+  "/boda/47.webp",
+  "/boda/58.webp",
+]
+const medio = [
+  "/boda/Y&M-10.webp",
+  "/boda/Y&M-14.webp",
+  "/boda/Y&M-16.jpg",
+  "/boda/Y&M-52.webp",
+]
+const final = [
+  "/boda/Y&M-33.webp",
+  "/boda/Y&M-45.webp",
+  "/boda/Y&M-61.webp",
+  "/boda/Y&M-63.webp",
+  "/boda/Y&M-64.webp",
+]
+
+const {
+  title = "Invitación no encontrada",
+  message = "El enlace al que intentas acceder no corresponde a una invitación válida. Verifica que el enlace sea correcto o ponte en contacto con los novios."
+} = Astro.props;
 ---
 
 <Layout>
-  <!-- 
-    -->
-  <OpenCard client:load />
-  <main  class="">
-    <CoverImage client:visible />
-
-    <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
-      <div class="flex flex-col max-w-xs md:max-w-xl mx-auto m-10 gap-y-5">
-        <!-- <p class="text-md text-justify text-black leading-relaxed">
-          Dios nos ha concedido el privilegio de conocernos y amarnos, con su
-          bendición y la de nuestros padres queremos unir nuestras vidas para
-          siempre.
-        </p> -->
-        <p class="text-md text-center text-black leading-relaxed">
-          El amor nos unió y queremos compartir contigo el inicio de nuestra historia para siempre.
+  <section class="min-h-screen flex items-center justify-center bg-contain bg-center px-6" style="background-image: url(/boda/descarga1.jpeg);">
+    
+      <div
+        class="max-w-lg w-full bg-white/80 backdrop-blur-md rounded-lg border border-[#DDB86B] shadow-2xl px-3 py-8 text-center">
+    
+        <!-- Icono -->
+        <div class="mx-auto mb-3 flex items-center justify-center w-28 h-28 rounded-full border-2 border-[#DDB86B] ">
+    
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="w-14 h-14 fill-[#DDB86B]"
+          >
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+            10-4.48 10-10S17.52 2 12 2zm0 15
+            c-.83 0-1.5-.67-1.5-1.5S11.17 14 12 14s1.5.67
+            1.5 1.5S12.83 17 12 17zm1-4h-2V7h2v6z"/>
+          </svg>
+    
+        </div>
+    
+        <h1 class="subtitulo text-4xl text-[#202643] mb-5">
+          {title}
+        </h1>
+    
+        <p class="text-[#2D3556] leading-relaxed">
+          {message}
         </p>
-        <p
-          class="subtitulo mx-auto text-center md:text-justify  text-3xl text-gold-500"
-        >
-          ¡Los invitamos a acompañarnos en este día tan especial!
-        </p>
+    
       </div>
-    </FadeInOnScroll>
-
-    <div class="flex flex-col w-full h-auto py-7 items-center justify-center bg-navy-blue gap-y-5" >
-      <FadeInOnScroll type="fade" client:visible delay={0.7}>
-        <p
-          class="flex w-full justify-center titulo font-bold text-[48px] text-gold-500 mb-2 "
-        >
-          Save the Date
-        </p>
-        <WeddingMonthCalendar client:visible date={fechaBoda} />
-      </FadeInOnScroll>
-
-      <FadeInOnScroll type="slide-up" client:visible>
-        <div class="flex flex-col w-full h-auto items-center justify-center  gap-y-5" >
-          <img src="/boda/img-1.png" alt="" />
-          <p class="font-bold text-gold-500 tracking-[0.5em]">
-            UBICACIÓN IGLESIA
-          </p>
-          <div class="flex w-full h-auto justify-center">
-            <div
-              class="flex flex-col w-full mx-5 p-3 gap-y-2 bg-ivory-50 text-navy-blue rounded-xl items-center justify-center"
-            >
-              <img src="/boda/icon_iglesia.png" class="w-25 h-auto" alt="" />
-              <div
-                class="flex flex-col max-w-xs text-center items-center justify-center"
-              >
-                <img src="/boda/icono_iglesia.png" class="w-65 h-auto" alt="" />
-  
-                <p class="titulo text-[35px] font-bold ">
-                  Miguel Agustin Pro
-                </p>
-                <p>Puerto Escondido, Nueva California, 27085 Torreón, Coah.</p>
-              </div>
-              <a
-                href="https://maps.app.goo.gl/2GTDz1yRwTAQdauW7"
-                type="button"
-                class="flex w-full md:max-w-xl justify-center rounded-xl py-3 bg-navy-blue text-ivory-50 font-semibold text-lg"
-                >¿Como llegar?</a
-              >
-            </div>
-          </div>
-        </div>
-      </FadeInOnScroll>
-      <FadeInOnScroll type="slide-up" client:visible>
-        <div class="flex flex-col w-full h-auto  items-center justify-center gap-y-5">
-          <img src="/boda/img-2.png" alt="" />
-          <p class="font-bold text-gold-500 tracking-[0.5em]">UBICACIÓN SALON</p>
-          <div class="flex w-full h-auto justify-center">
-            <div
-              class="flex flex-col w-full mx-5 p-3 gap-y-2 bg-ivory-50 text-navy-blue rounded-xl items-center justify-center"
-            >
-              <img src="/boda/icon_fiesta.png" class="w-25 h-auto" alt="" />
-              <div
-                class="flex flex-col max-w-xs text-center items-center justify-center"
-              >
-                <p class="titulo text-[38px] font-bold ">
-                  Hacienda Elegancia
-                </p>
-                <p>
-                  Sierra Madre Occidental 1011, M. Mercado de López Sánchez, 27000
-                  Torreón, Coah.
-                </p>
-              </div>
-              <a
-                href="https://maps.app.goo.gl/DcsK3XkUb9dK2yyi9"
-                type="button"
-                class="flex w-full md:max-w-xl justify-center rounded-xl py-3 bg-navy-blue text-ivory-50 font-semibold text-lg"
-                >¿Como llegar?</a
-              >
-            </div>
-          </div>
-        </div>
-      </FadeInOnScroll>
-  
-      <FadeInOnScroll type="slide-up" client:visible>
-        <DressCode client:visible />
-      </FadeInOnScroll>
-
-      <div class="relative w-full">
-        {/* Imagen de fondo */}
-        <img
-          src="/boda/fondo_azul.jpg"
-          loading="lazy"
-          decoding="async"
-          class="w-full h-auto md:h-80 object-cover"
-          alt=""
-        />
-
-        {/* Contenido encima */}
-        <div
-          class="absolute inset-0 flex flex-col items-center justify-center text-center"
-        >
-          <FadeInOnScroll type="rotate" client:visible delay={0.5}>
-            <p class="mx-auto font-bold text-xl text-gold-500 mb-5 tracking-[0.2em]" >
-              FALTAN
-            </p>
-
-            <CountDownDate client:visible date={fechaBoda} />
-          </FadeInOnScroll>
-        </div>
-      </div>
-    </div>
-  </main>
-  <footer
-    class="w-full py-6 text-center text-sm tracking-widest
-     bg-ivory-50 text-navy-blue border-t border-gold-400/40"
-  >
-    Yulissa & Miguel · 2026
-  </footer>
-
+    
+    </section>
 </Layout>

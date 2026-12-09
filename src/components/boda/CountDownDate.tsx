@@ -43,7 +43,7 @@ export default function CountDownElegant({ date }: { date: string }) {
         <div key={key} className="flex items-center">
 
           <div className="flex flex-col items-center px-1">
-            <span className="text-[1.9rem] text-gold-600 font-bold">
+            <span className="text-[1.9rem] text-gold-700 font-bold">
               {value.toString().padStart(2, "0")}
             </span>
             <span className="text-gold-800 uppercase text-xs tracking-widest">

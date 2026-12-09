@@ -19,23 +19,23 @@ export default function WeddingCalendar({ date }: Props) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.2 }}
       viewport={{ once: true }}
-      className="flex flex-col items-center justify-center
-                 border border-gold-500/40
-                 rounded-xl
-                 px-10 py-8
-                 bg-white/60 backdrop-blur-sm
-                 shadow-navy-800/80
+      className="flex flex-col w-45 items-center justify-center
+                 border-2 border-gold-700/70
+                 rounded-lg
+                 p-5
+                 bg-ivory/80 backdrop-blur-sm
+                 shadow-dusty-blue-900/80
                  shadow-[10px_10px_1px_rgba(0,0,0,0.8)]"
     >
-      <span className="text-gold-500 tracking-[0.3em] text-sm mb-2">
+      <span className="text-gold-700 tracking-[0.3em] text-sm mb-2">
         {month}
       </span>
 
-      <span className="text-6xl md:text-7xl font-light text-earth-800 leading-none">
+      <span className="text-6xl md:text-7xl font-light text-dusty-blue-900 leading-none">
         {day.toString().padStart(2, "0")}
       </span>
 
-      <span className="text-gold-500 tracking-[0.3em] text-sm mt-2">
+      <span className="text-gold-700 tracking-[0.3em] text-sm mt-2">
         {year}
       </span>
     </motion.div>

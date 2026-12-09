@@ -1,0 +1,306 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import invitados from "../../../data/invitados.json";
+import OpenCard from "../../../components/boda/OpenCard";
+import CoverImage from "../../../components/boda/CoverImage";
+import CountDownDate from "../../../components/boda/CountDownDate";
+import FadeInOnScroll from "../../../components/boda/FadeInOnScroll";
+import WeddingMonthCalendar from "../../../components/boda/WeddingMonthCalendar";
+import WeddingCalendar from "../../../components/boda/WeddingCalendar";
+import AnimatedText from "../../../components/boda/AnimateText";
+import ReporductorMusica from "../../../components/boda/ComponenteMusica"
+import ImageCarousel from "../../../components/boda/ImageCarousel";
+
+
+// 🔥 IMPORTANTE
+export function getStaticPaths() {
+  
+}
+
+const fechaBoda = "2027-02-12T19:00:00-06:00";
+
+
+const inicio = [
+  "/boda-ON/imagen-1.jpeg",
+  "/boda-ON/imagen-2.jpeg",
+  "/boda-ON/imagen-3.jpeg",
+  "/boda-ON/imagen-4.jpeg",
+]
+const medio = [
+  "/boda/Y&M-10.webp",
+  "/boda/Y&M-14.webp",
+  "/boda/Y&M-16.jpg",
+  "/boda/Y&M-52.webp",
+]
+const final = [
+  "/boda/Y&M-33.webp",
+  "/boda/Y&M-45.webp",
+  "/boda/Y&M-61.webp",
+  "/boda/Y&M-63.webp",
+  "/boda/Y&M-64.webp",
+]
+---
+
+<Layout>
+  <OpenCard client:load nombre={} pases={} mesa={} />
+  <main  class="w-full h-auto bg-contain bg-center" style="background-image: url(/boda/descarga1.jpeg);">
+    <CoverImage client:visible />
+    
+    
+
+    <div class="relative flex flex-col mt-10 w-full h-auto lg:max-w-lg lg:mx-auto items-center justify-center gap-y-6"  >
+      <!-- <FadeInOnScroll type="fade" client:visible delay={0.5}>
+        <ReporductorMusica client:visible/>
+      </FadeInOnScroll> -->
+
+      <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        <div class="flex w-full items-center" >
+
+          <img
+            src="/boda-ON/sobre-abierto.png"
+            alt="sobre-abierto"
+            class={` 
+              w-full
+              h-auto
+              block
+              transition duration-700 ease-out
+              pointer-events-none
+              `}
+            
+          />
+        </div>
+
+        
+      </FadeInOnScroll>
+      <FadeInOnScroll type="fade" client:visible delay={0.5}>
+        <!-- <p
+          class="flex w-full justify-center titulo font-bold text-[48px] text-gold-500 mb-2 "
+        >
+          Save the Date
+        </p> -->
+        <div class="flex flex-col max-w-md items-center justify-center px-3 mb-5" >
+
+          <AnimatedText client:visible
+            text="Save the Date"
+            className="titulo text-center  text-dusty-blue-900 text-[58px] font-bold"
+          />
+          <p class="subtitulo text-[19px] text-center text-dusty-blue-800 leading-relaxed  mb-5">Porque has sido parte de nuestra historia, queremos que estés presente en nuestro mejor capítulo</p>
+          <!-- <WeddingMonthCalendar client:only="react" date={fechaBoda} /> -->
+          <WeddingCalendar client:visible date={fechaBoda}/>
+        </div>
+      </FadeInOnScroll>
+
+      <!-- <Gallery client:visible /> -->
+      <ImageCarousel client:visible images={inicio}/>
+
+      <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        <div class="flex flex-col w-full h-auto items-center justify-center  gap-y-3" >
+          <!-- <img src="/boda/Y&M-60.webp" alt="" /> -->
+
+          <!-- <p class="titulo font-bold text-[60px] text-navy-blue ">
+            Ceremonia 
+          </p> -->
+          <AnimatedText client:visible
+              text="Ceremonia &"
+              className="titulo text-center font-bold text-[50px] text-dusty-blue-900 "
+          />
+          <AnimatedText client:visible
+              text="Recepción"
+              className="uppercase subtitulo text-[42px] text-dusty-blue-900 font-bold -mt-8 "
+          />
+          <div class="flex w-full h-auto justify-center">
+            <div
+              class="flex flex-col w-full mx-5 p-3 gap-y-2 bg-white/70 rounded-lg border border-gold-500 items-center justify-center shadow-2xl"
+            >
+              <img src="/boda/icon_iglesia.png" class="w-25 h-auto" alt="" />
+              <div
+                class="flex flex-col max-w-xs text-center items-center justify-center"
+              >
+                <img src="/boda/icono_iglesia.png" class="w-65 h-auto" alt="" />
+  
+                <p class="subtitulo text-[21px] font-bold text-dusty-blue-900">
+                  Auditorio principal en Cristo Vive Gómez Palacio
+                </p>
+                <p class="subtitulo text-[19px] text-dusty-blue-800">Calzada Nogaleras, colonia el mezquital 2, Gómez Palacio DGO</p>
+                <p class="subtitulo text-[19px] text-dusty-blue-800">Hora: 07:00 PM</p>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/d8hho6A8hNbDA1RC9"
+                type="button"
+                class="flex w-full md:max-w-xl justify-center rounded-xl py-3 bg-navy-blue text-ivory-50 font-semibold text-lg"
+                >¿Cómo llegar?</a
+              >
+            </div>
+          </div>
+        </div>
+      </FadeInOnScroll>
+      <!-- <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        <div class="flex flex-col w-full h-auto  items-center justify-center gap-y-1">
+          <!-- <img src="/boda/img-2.png" alt="" />
+          <p class="titulo font-bold text-[60px] text-navy-blue">Recepción</p>
+          <AnimatedText client:visible
+            text="Recepción"
+            className="titulo text-center font-bold text-[58px] text-navy-blue "
+          />
+          <div class="flex w-full h-auto justify-center">
+            <div
+              class="flex flex-col w-full mx-5 p-3 gap-y-2 bg-white/70 rounded-lg border border-gold-500 items-center justify-center shadow-2xl"
+            >
+              <img src="/boda/icon_fiesta.png" class="w-25 h-auto" alt="" />
+              <div
+                class="flex flex-col max-w-xs text-center items-center justify-center"
+              >
+                <p class="titulo text-[38px] font-bold text-navy-blue">
+                  Hacienda Elegancia
+                </p>
+                <p class="subtitulo text-[19px] text-navy-700">
+                  Sierra Madre Occidental 1011, M. Mercado de López Sánchez, 27000
+                  Torreón, Coah.
+                </p>
+                <p class="subtitulo text-[19px] text-navy-700">Hora: 9:00 PM</p>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/DcsK3XkUb9dK2yyi9"
+                type="button"
+                class="flex w-full md:max-w-xl justify-center rounded-xl py-3 bg-navy-blue text-ivory-50 font-semibold text-lg"
+                >¿Cómo llegar?</a
+              >
+            </div>
+          </div>
+        </div>
+      </FadeInOnScroll> -->
+  
+      <!-- <ImageCarousel client:visible images={medio}/> -->
+      <FadeInOnScroll type="fade" client:visible delay={0.5}>
+        <div class="flex flex-col items-center justify-center gap-y-3">
+
+          <AnimatedText client:visible
+              text="Codigo de"
+              className="titulo text-center font-bold text-[60px] text-navy-blue "
+          />
+          <AnimatedText client:visible
+              text="vestimenta"
+              className="uppercase subtitulo text-[42px] text-navy-800 font-bold -mt-11 "
+          />
+          <p class="uppercase subtitulo text-3xl tracking-[0.5em] text-navy-800 font-bold -mt-4 mb-3">FORMAL</p>
+          <img
+            src="/boda-ON/codigo-vestimenta.png"
+            alt="Dress Code"
+            class="w-[90%] md:max-w-lg h-auto rounded-lg border border-gold-500 object-contain shadow-2xl"
+          />
+        </div>
+      </FadeInOnScroll>
+      
+      <!-- <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        <div class="flex flex-col w-full justify-center px-5 mt-7 gap-y-2"> 
+          <!-- <AnimatedText client:visible
+            text="Lluvia de sobres"
+            className="titulo text-center font-bold text-[58px] text-navy-blue "
+          /> 
+
+          <img
+            src="/boda/mesa-regalos.png"
+            alt="sobre-abierto"
+            class={` 
+              w-full
+              h-auto
+              block
+              rounded-lg
+              border border-gold-600
+              transition duration-700 ease-out
+              pointer-events-none
+              shadow-2xl
+              `}
+            
+          />
+          <!-- <GiftTable client:visible
+            stores={[
+              {
+                name: "Liverpool",
+                url: "https://mesaderegalos.liverpool.com.mx/",
+                image: "/boda/liverpool.png"
+              },
+              {
+                name: "Amazon",
+                url: "https://www.amazon.com.mx/wedding",
+                image: "/boda/amazon.png"
+              }
+            ]}
+          /> 
+        </div>
+      </FadeInOnScroll> -->
+
+      <!-- <ImageCarousel client:visible images={final}/> -->
+
+      <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        <div class="flex flex-col items-center justify-center px-5 mb-5">
+          <AnimatedText client:visible
+            text="¡Prepárate!"
+            className="titulo text-center font-bold text-[58px] text-navy-blue "
+          />
+          <!-- <p class="titulo text-center font-bold text-[52px] text-gold-500 tracking-[0.2em]">
+            ¡Prepárate!
+          </p> -->
+          <p class="subtitulo uppercase text-center text-2xl tracking-[0.2em] text-navy-600 -mt-4 mb-5 ">
+            faltan...
+          </p>
+
+          <CountDownDate client:visible date={fechaBoda} />
+        </div>
+
+      </FadeInOnScroll> 
+
+      <!-- <FadeInOnScroll type="fade" client:visible delay={0.5}>
+        <div class="flex flex-col w-full items-center justify-center ">
+
+          <AnimatedText client:visible
+            text="Numero de mesa"
+            className="titulo text-center  text-navy-blue text-[58px] font-bold"
+          />
+          <div class="flex items-center justify-center max-w-xs md:max-w-xl">
+            <p class=" text-center text-lg text-navy-700 mb-3">
+             {invitado.nombre}
+            </p>
+          </div>
+          <div class="font-bold border-2 border-gold-600 px-2 py-1 mb-6 text-5xl text-gold-600 rounded-lg uppercase">
+            {invitado.mesa} 
+          </div>
+        </div>
+  
+          
+      </FadeInOnScroll> -->
+      <!-- <FadeInOnScroll type="slide-up" client:visible delay={0.5}>     
+
+        <div class="flex flex-col w-full px-4 gap-6 mb-3">
+           Izquierda
+          <div class="flex justify-start">
+            <a
+              href=`https://api.whatsapp.com/send?phone=528712654376&text=${encodeURIComponent(mensaje)}`
+              class="titulo font-bold rounded-lg px-14 py-0.5 bg-gold-600  text-white text-3xl"
+            >
+              Novia
+            </a>
+          </div>
+
+          Derecha
+          <div class="flex justify-end">
+            <a
+              href=`https://api.whatsapp.com/send?phone=528713458650&text=${encodeURIComponent(mensaje)}`
+              class="titulo font-bold rounded-lg px-14 py-0.5 bg-gold-600  text-white text-3xl"
+            >
+              Novio
+            </a>
+          </div>
+        </div>
+          
+      </FadeInOnScroll> -->
+      
+    </div>
+  </main>
+  <footer
+    class="w-full py-6 text-center text-sm tracking-widest
+     bg-ivory-50 text-navy-blue border-t border-gold-400/40"
+  >
+    Ostin & Nayeli · 2027
+  </footer>
+</Layout>

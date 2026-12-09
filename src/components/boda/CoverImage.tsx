@@ -14,12 +14,12 @@ export default function CoverImage() {
   }, []);
 
   return (
-    <section className="relative  touch-pan-y">
+    <section className="relative touch-pan-y">
 
-      <img
+    <img
       ref={imgRef}
-      src="/boda/imagen_fondo_3.webp"
-      alt="Yulissa y Miguel"
+      src="/boda-ON/imagen-1.webp"
+      alt="Ostin & Nayeli"
       onLoad={() => setImageLoaded(true)}
       className={` 
         w-full
@@ -41,7 +41,7 @@ export default function CoverImage() {
         <div className="flex flex-col items-center justify-center ">
           {imageLoaded && (
             <>
-              
+
             </>
           )}
         </div>
@@ -77,23 +77,26 @@ export default function CoverImage() {
                   duration: 1.9,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-              /> */}
-              {/* <div className="flex flex-col mb-10 items-center ">
-                <AnimatedText
-                  text="Yulissa" 
-                  className="titulo  text-ivory-50 text-[75px] font-bold -ml-24"
-                />
-                <AnimatedText
-                  text="&" 
-                  className="titulo  text-ivory-50 text-[55px] font-bold"
-                />
-                <AnimatedText
-                  text="Miguel" 
-                  className="titulo  text-ivory-50 text-[75px] font-bold -mr-24"
-                />
-                
+              /> 
+              <div className="">
 
-              </div> */}
+                <div className="flex flex-col w-full mb-1 items-center rounded-lg">
+                  <AnimatedText
+                    text="Ostin" 
+                    className="titulo  text-dusty-blue-800 text-[75px] font-bold mr-60"
+                  />
+                  <AnimatedText
+                    text="&" 
+                    className="titulo  text-dusty-blue-800 text-[70px] font-bold mr-8"
+                  />
+                  <AnimatedText
+                    text="Nayeli" 
+                    className="titulo  text-dusty-blue-800 text-[75px] font-bold ml-48"
+                  />
+                  
+
+                </div>
+              </div>*/}
 
               <motion.div
                 initial={{ opacity: 0 }}

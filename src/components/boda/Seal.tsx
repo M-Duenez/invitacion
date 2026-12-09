@@ -15,30 +15,30 @@ export default function Seal({ nombre = 'Fam. Rivera Lopez', pases = 3, mesa= 1,
       onClick={onOpen}
       className="cursor-pointer flex flex-col items-center"
     >
-      <p className="uppercase subtitulo text-navy-700 font-bold text-xl md:text-6xl tracking-wide">Nuestra boda</p>
+      <p className="uppercase subtitulo text-dusty-blue-800 font-bold text-2xl md:text-6xl tracking-wide">Nuestra boda</p>
 
-      <p className="subtitulo text-navy-700 font-bold text-[42px] mb-3">Yulissa & Miguel</p>
+      <p className="subtitulo text-dusty-blue-800 font-bold text-[45px] mt-4 mb-1">Ostin & Nayeli</p>
 
       <div className="relative flex justify-center px-3">
 
-        <img src="/boda/sobre-2.png" className="w-full  md:max-w-[720px] h-auto" alt="" />
-        <div className="absolute  inset-0 flex flex-col w-full items-center justify-end mb-2 md:mb-13 pointer-events-none">
+        <img src="/boda-ON/sobre-cerrado.png" className="w-full  md:max-w-[720px] h-auto" alt="" />
+        {/* <div className="absolute  inset-0 flex flex-col w-full items-center justify-end mb-2 md:mb-13 pointer-events-none">
           <h1 className=" px-4 text-center text-[41px] md:text-6xl text-gold-400 titulo rounded-xl">
             {nombre}
           </h1>
 
-        </div>
+        </div> */}
 
       </div>
-      <p className="uppercase subtitulo w-85 text-center text-navy-700 text-sm md:text-lg tracking-[0.1em] mb-8">
+      <p className="uppercase subtitulo w-85 text-center text-dusty-blue-900 text-md md:text-lg tracking-[0.1em] mb-8">
         Clic para abrir la invitación
       </p>
-      <p className="subtitulo font-bold text-navy-blue mb-2 text-lg uppercase">
+      {/* <p className="subtitulo font-bold text-navy-blue mb-2 text-lg uppercase">
         Numero de mesa asignado es:
       </p>
       <div className="font-bold border-2 border-gold-600 px-2 py-1 mb-1 text-5xl text-gold-600 rounded-lg uppercase">
         {mesa} 
-      </div>
+      </div> */}
     </motion.div>
   );
 }
