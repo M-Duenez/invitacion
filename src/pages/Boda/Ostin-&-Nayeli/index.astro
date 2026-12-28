@@ -21,23 +21,31 @@ const fechaBoda = "2027-02-12T19:00:00-06:00";
 
 
 const inicio = [
-  "/boda-ON/imagen-1.jpeg",
-  "/boda-ON/imagen-2.jpeg",
-  "/boda-ON/imagen-3.jpeg",
-  "/boda-ON/imagen-4.jpeg",
+  "/boda-ON/fotos-dia/imagen-1.jpeg",
+  "/boda-ON/fotos-dia/imagen-2.jpeg",
+  "/boda-ON/fotos-dia/imagen-3.jpeg",
+  "/boda-ON/fotos-dia/imagen-4.jpeg",
+  "/boda-ON/fotos-dia/imagen-5.jpeg",
 ]
 const medio = [
-  "/boda/Y&M-10.webp",
-  "/boda/Y&M-14.webp",
-  "/boda/Y&M-16.jpg",
-  "/boda/Y&M-52.webp",
+  "/boda-ON/fotos-parque/imagen-1.jpeg",
+  "/boda-ON/fotos-parque/imagen-2.jpeg",
+  "/boda-ON/fotos-parque/imagen-3.jpeg",
+  "/boda-ON/fotos-parque/imagen-4.jpeg",
+  "/boda-ON/fotos-parque/imagen-5.jpeg",
+  "/boda-ON/fotos-parque/imagen-6.jpeg",
+  "/boda-ON/fotos-parque/imagen-7.jpeg",
 ]
 const final = [
-  "/boda/Y&M-33.webp",
-  "/boda/Y&M-45.webp",
-  "/boda/Y&M-61.webp",
-  "/boda/Y&M-63.webp",
-  "/boda/Y&M-64.webp",
+  "/boda-ON/fotos-noche/imagen-1.jpeg",
+  "/boda-ON/fotos-noche/imagen-2.jpeg",
+  "/boda-ON/fotos-noche/imagen-3.jpeg",
+  "/boda-ON/fotos-noche/imagen-4.jpeg",
+  "/boda-ON/fotos-noche/imagen-5.jpeg",
+  "/boda-ON/fotos-noche/imagen-6.jpeg",
+  "/boda-ON/fotos-noche/imagen-7.jpeg",
+  "/boda-ON/fotos-noche/imagen-8.jpeg",
+  "/boda-ON/fotos-noche/imagen-9.jpeg",
 ]
 ---
 
@@ -49,9 +57,9 @@ const final = [
     
 
     <div class="relative flex flex-col mt-10 w-full h-auto lg:max-w-lg lg:mx-auto items-center justify-center gap-y-6"  >
-      <!-- <FadeInOnScroll type="fade" client:visible delay={0.5}>
+      <FadeInOnScroll type="fade" client:visible delay={0.5}>
         <ReporductorMusica client:visible/>
-      </FadeInOnScroll> -->
+      </FadeInOnScroll>
 
       <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
         <div class="flex w-full items-center" >
@@ -170,7 +178,7 @@ const final = [
         </div>
       </FadeInOnScroll> -->
   
-      <!-- <ImageCarousel client:visible images={medio}/> -->
+      <ImageCarousel client:visible images={medio}/>
       <FadeInOnScroll type="fade" client:visible delay={0.5}>
         <div class="flex flex-col items-center justify-center gap-y-3">
 
@@ -191,25 +199,22 @@ const final = [
         </div>
       </FadeInOnScroll>
       
-      <!-- <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+      <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
         <div class="flex flex-col w-full justify-center px-5 mt-7 gap-y-2"> 
           <!-- <AnimatedText client:visible
             text="Lluvia de sobres"
             className="titulo text-center font-bold text-[58px] text-navy-blue "
-          /> 
+          /> -->
 
           <img
-            src="/boda/mesa-regalos.png"
-            alt="sobre-abierto"
+            src="/boda-ON/mesa-regalos.png"
+            alt="mesa regalos"
             class={` 
               w-full
               h-auto
               block
-              rounded-lg
-              border border-gold-600
               transition duration-700 ease-out
               pointer-events-none
-              shadow-2xl
               `}
             
           />
@@ -226,11 +231,11 @@ const final = [
                 image: "/boda/amazon.png"
               }
             ]}
-          /> 
-        </div>
-      </FadeInOnScroll> -->
+          /> -->
+        </div> 
+      </FadeInOnScroll>
 
-      <!-- <ImageCarousel client:visible images={final}/> -->
+      <ImageCarousel client:visible images={final}/>
 
       <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
         <div class="flex flex-col items-center justify-center px-5 mb-5">

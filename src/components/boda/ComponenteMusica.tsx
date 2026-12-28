@@ -71,17 +71,17 @@ export default function MusicPlayer() {
     };
 
     return (
-        <section className="w-full max-w-xl mx-auto px-5 py-4">
+        <section className="w-full max-w-xl mx-auto px-5 py-1">
             <audio
                 ref={audioRef}
-                src="/boda/musica/nuestra_cancion.mp3"
+                src="/boda-ON/musica/nuestra_cancion.mp3"
                 preload="metadata"
             />
             {/* Título */}
 
             <div className=" text-center">
 
-                <p className="subtitulo text-navy-700 text-center text-[22px]">
+                <p className="subtitulo text-dusty-blue-900 text-center text-[22px]">
                     Dale play para escuchar nuestra canción
                 </p>
 
@@ -90,7 +90,7 @@ export default function MusicPlayer() {
             {/* Corazón */}
 
             <div className="flex justify-end">
-                <button className=" text-navy-700 transition duration-300">
+                <button className=" text-gold-600 transition duration-300">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="34"
@@ -122,11 +122,11 @@ export default function MusicPlayer() {
 
             {/* Tiempo */}
 
-            <div className="flex justify-between  text-sm text-navy-700">
+            <div className="flex justify-between  text-sm text-dusty-blue-900">
 
                 <span>0:00</span>
 
-                <span>2:59</span>
+                <span>4:39</span>
 
             </div>
 
@@ -138,7 +138,7 @@ export default function MusicPlayer() {
         justify-center
         gap-x-5
         mt-2
-        text-navy-700
+        text-dusty-blue-900
         "
             >
 
@@ -190,7 +190,7 @@ export default function MusicPlayer() {
           rounded-full
           
           border-2
-          border-gold-500
+          border-gold-600
           shadow-xl
           flex
           items-center
@@ -207,7 +207,7 @@ export default function MusicPlayer() {
                             height="40"
                             viewBox="0 0 24 24"
                             fill="currentColor"
-                            className="text-gold-700"
+                            className="text-gold-600"
                         >
                             <rect x="6" y="5" width="4" height="14" rx="1"/>
                             <rect x="14" y="5" width="4" height="14" rx="1"/>

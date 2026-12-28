@@ -18,7 +18,7 @@ export default function CoverImage() {
 
     <img
       ref={imgRef}
-      src="/boda-ON/imagen-1.webp"
+      src="/boda-ON/portada/imagen-1.png"
       alt="Ostin & Nayeli"
       onLoad={() => setImageLoaded(true)}
       className={` 
