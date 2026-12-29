@@ -30,7 +30,7 @@ export default function Seal({ nombre = 'Fam. Rivera Lopez', pases = 3, mesa= 1,
         </div> */}
 
       </div>
-      <p className="uppercase subtitulo w-85 text-center text-dusty-blue-900 text-md md:text-lg tracking-[0.1em] mb-8">
+      <p className="uppercase subtitulo w-85 text-center text-dusty-blue-700 text-md md:text-lg tracking-[0.1em] mb-8">
         Clic para abrir la invitación
       </p>
       {/* <p className="subtitulo font-bold text-navy-blue mb-2 text-lg uppercase">

@@ -47,6 +47,12 @@ const final = [
   "/boda-ON/fotos-noche/imagen-8.jpeg",
   "/boda-ON/fotos-noche/imagen-9.jpeg",
 ]
+
+const mensaje = `
+Buen día,
+Confirmo mi asistencia.
+`;
+
 ---
 
 <Layout>
@@ -108,14 +114,18 @@ const final = [
           <!-- <p class="titulo font-bold text-[60px] text-navy-blue ">
             Ceremonia 
           </p> -->
-          <AnimatedText client:visible
-              text="Ceremonia &"
-              className="titulo text-center font-bold text-[50px] text-dusty-blue-900 "
-          />
-          <AnimatedText client:visible
-              text="Recepción"
-              className="uppercase subtitulo text-[42px] text-dusty-blue-900 font-bold -mt-8 "
-          />
+          <div class="flex flex-col items-center justify-center gap-y-3">
+
+            <AnimatedText client:visible
+                text="Ceremonia y"
+                className="titulo text-center font-bold text-[60px] text-navy-blue "
+            />
+            <AnimatedText client:visible
+                text="recepción"
+                className="uppercase subtitulo text-[42px] text-navy-800 font-bold -mt-11 "
+            />
+            
+          </div>
           <div class="flex w-full h-auto justify-center">
             <div
               class="flex flex-col w-full mx-5 p-3 gap-y-2 bg-white/70 rounded-lg border border-gold-500 items-center justify-center shadow-2xl"
@@ -183,7 +193,7 @@ const final = [
         <div class="flex flex-col items-center justify-center gap-y-3">
 
           <AnimatedText client:visible
-              text="Codigo de"
+              text="Código de"
               className="titulo text-center font-bold text-[60px] text-navy-blue "
           />
           <AnimatedText client:visible
@@ -200,7 +210,7 @@ const final = [
       </FadeInOnScroll>
       
       <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
-        <div class="flex flex-col w-full justify-center px-5 mt-7 gap-y-2"> 
+        <div class="flex flex-col w-full justify-center px-5 mt-7 mb-5 gap-y-2"> 
           <!-- <AnimatedText client:visible
             text="Lluvia de sobres"
             className="titulo text-center font-bold text-[58px] text-navy-blue "
@@ -215,6 +225,7 @@ const final = [
               block
               transition duration-700 ease-out
               pointer-events-none
+              shadow-2xl
               `}
             
           />
@@ -274,31 +285,28 @@ const final = [
   
           
       </FadeInOnScroll> -->
-      <!-- <FadeInOnScroll type="slide-up" client:visible delay={0.5}>     
+      <FadeInOnScroll type="slide-up" client:visible delay={0.5}>
+        
+        <div class="flex flex-col items-center justify-center gap-y-3 mb-4">
 
-        <div class="flex flex-col w-full px-4 gap-6 mb-3">
-           Izquierda
-          <div class="flex justify-start">
-            <a
-              href=`https://api.whatsapp.com/send?phone=528712654376&text=${encodeURIComponent(mensaje)}`
-              class="titulo font-bold rounded-lg px-14 py-0.5 bg-gold-600  text-white text-3xl"
-            >
-              Novia
-            </a>
-          </div>
+          <AnimatedText client:visible
+              text="Confirmación de"
+              className="titulo text-center font-bold text-[60px] text-navy-blue "
+          />
+          <AnimatedText client:visible
+              text="asistencia"
+              className="uppercase subtitulo text-[42px] text-navy-800 font-bold -mt-10 "
+          />
 
-          Derecha
-          <div class="flex justify-end">
-            <a
-              href=`https://api.whatsapp.com/send?phone=528713458650&text=${encodeURIComponent(mensaje)}`
-              class="titulo font-bold rounded-lg px-14 py-0.5 bg-gold-600  text-white text-3xl"
+          <a
+              href=`https://api.whatsapp.com/send?phone=528713577124&text=${encodeURIComponent(mensaje)}`
+              class="titulo font-bold min-w-xs rounded-lg px-14 py-0.5 bg-gold-700 text-center text-white text-3xl"
             >
-              Novio
+              Clic para confirmar
             </a>
-          </div>
-        </div>
           
-      </FadeInOnScroll> -->
+        </div> 
+      </FadeInOnScroll>
       
     </div>
   </main>
